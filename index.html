@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>대만 단어장</title>
+<style>
+:root{--bg:#faf7f0;--card:#fff;--text:#222;--sub:#77736a;--line:#e5ded0;--accent:#c0392b;--soft:#fff3cd;--ok:#227a4b;--okbg:#e2f3e9;--nobg:#fbe5e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--card:#222126;--text:#eee;--sub:#a29d94;--line:#38363e;--accent:#d9534a;--soft:#3b3524;--ok:#6fd39c;--okbg:#1d3a2a;--nobg:#45231f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--card:#222126;--text:#eee;--sub:#a29d94;--line:#38363e;--accent:#d9534a;--soft:#3b3524;--ok:#6fd39c;--okbg:#1d3a2a;--nobg:#45231f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.syncnote{font-size:12px;color:var(--sub);margin:4px 0 8px}
+.wipe{font-size:12px;color:var(--sub);padding:6px 10px}
+.voicebox{margin-top:24px;font-size:14px}
+.voicebox summary{cursor:pointer;color:var(--sub);padding:8px 0}
+.voicebox label{display:block;margin:8px 0 4px}
+.voicebox select{width:100%;padding:10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.voicebox button{margin-top:10px;width:100%}
+.note{display:block;font-style:normal;color:var(--sub);font-size:12px}
+#toast{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--soft);font-size:14px;text-align:center}
+#toast[hidden]{display:none}
+h1{font-size:20px;margin:0 0 12px}
+button,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.zh{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tabs button.on,.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:6px 10px;border-radius:999px;font-size:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin:8px 0;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px;text-align:center}
+.card.tap{cursor:pointer}
+.big{font-size:clamp(40px,14vw,68px);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.py{font-size:22px;color:var(--sub);margin-top:12px}
+.ko{font-size:24px;font-weight:700;margin-top:8px}
+.hint{font-size:13px;color:var(--sub);margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row button{padding:14px}
+.no{background:var(--nobg)}.yes{background:var(--okbg)}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choices button{padding:14px;text-align:left}
+.choices button.right{background:var(--okbg);border-color:var(--ok)}
+.choices button.wrong{background:var(--nobg);border-color:var(--accent)}
+.wide{width:100%;margin-top:10px;padding:14px}
+input[type=search]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+h2{font-size:14px;background:var(--soft);padding:8px 10px;border-radius:8px;margin:16px 0 4px}
+.item{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.item .w{font-size:24px}.item small{display:block;color:var(--sub);font-size:13px}
+.item button{padding:6px 9px}
+.item .hj{grid-column:1/-1;font-size:12px;color:var(--sub);line-height:1.5}
+.item .hj .zh{color:var(--text);font-size:14px}
+.hide-ko .item .m,.hide-py .item small{filter:blur(6px);cursor:pointer}
+.item .m.show,.item small.show{filter:none}
+.parts{width:100%;margin-top:14px}
+.parts div{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.parts b{font-size:22px;font-weight:500}.parts span{font-size:14px;color:var(--sub)}
+label{display:inline-flex;gap:5px;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<h1>🧋 대만 단어장</h1>
+<nav class="tabs" id="tabs"></nav>
+<div class="chips" id="chips"></div>
+<div id="view"></div>
+<details class="voicebox">
+  <summary>🔊 발음 설정</summary>
+  <label for="voice">목소리</label>
+  <select id="voice"></select>
+  <label for="rate">속도</label>
+  <select id="rate"><option value="0.7">느리게</option><option value="0.9">조금 느리게</option><option value="1">보통</option></select>
+  <button data-say="你好，我要一杯珍珠奶茶">들어 보기</button>
+</details>
+<p id="sync" class="syncnote"></p>
+<button class="wipe" data-act="wipe">학습 기록 초기화</button>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script type="text/plain" id="data">
+# 단어를 추가하려면:  한자|병음|뜻|메모(선택)   /  분류는 [이름]
+[음료]
+綠茶|lǜchá|녹차
+紅茶|hóngchá|홍차
+麥茶|màichá|보리차
+伯爵|bójué|얼그레이
+烏龍茶|wūlóngchá|우롱차
+抹茶|mǒchá|말차
+咖啡|kāfēi|커피
+洛神花茶|luòshénhuāchá|히비스커스차
+(牛)奶|(niú)nǎi|우유
+奶茶|nǎichá|밀크티
+巧克力|qiǎokèlì|초콜릿
+可可|kěkě|코코아
+摩卡|mókǎ|모카
+多多|duōduō|요구르트
+養樂多|yǎnglèduō|요구르트
+冷泡|lěngpào|콜드브루
+四四里咖啡|sìsìlǐ kāfēi|레몬커피
+豆漿|dòujiāng|두유
+飲品|yǐnpǐn|음료|원본 표기: 饮品 (간체)
+沙|shā|스무디
+涼茶|liángchá|(약초 달인) 냉차
+[과일]
+桔|jú / jié|귤
+檸檬|níngméng|레몬
+柳橙|liǔchéng|오렌지
+柳丁|liǔdīng|오렌지
+梅子|méizi|매실
+芒果|mángguǒ|망고
+百香果|bǎixiāngguǒ|패션푸르츠
+葡萄柚|pútáoyòu|자몽
+草莓|cǎoméi|딸기
+椰果|yēguǒ|코코넛 젤리(나타드코코)
+鳳梨|fènglí|파인애플
+甘蔗|gānzhè|사탕수수
+冬瓜|dōngguā|동과
+火龍果|huǒlóngguǒ|용과
+木瓜|mùguā|파파야
+酪梨|luòlí|아보카도
+芭樂|bālè|구아바|원본 표기: 芭乐 (간체)
+[토핑]
+煉乳|liànrǔ|연유
+黑糖|hēitáng|흑당
+仙草|xiāncǎo|선초 젤리
+芋泥|yùní|타로 페이스트
+芋圓|yùyuán|타로볼
+湯圓|tāngyuán|달콤한 찹쌀 떡
+粉圓|fěnyuán|타피오카펄
+粉條|fěntiáo|당면같은 토핑
+粉粿|fěnguǒ (húnkué)|치자 떡
+麵茶|miànchá|미숫가루
+薑|jiāng|생강
+蜜|mì|꿀
+奶酪|nǎilào|우유 푸딩
+起司/士|qǐsī / qǐshì|치즈
+海燕窩|hǎiyànwō|우뭇가사리?
+蜂蜜|fēngmì|벌꿀
+波霸|bōbà|(큰)버블
+珍珠|zhēnzhū|(작은)버블
+愛玉|àiyù|아이위 열매로 만든 노란젤리
+布丁|bùdīng|푸딩
+薄荷|bòhe|박하
+凍|dòng|차가운, 젤리
+醬|jiàng|시럽
+汁|zhī|주스, 즙
+片|piàn|조각, 편
+巧克力米|qiǎokèlìmǐ|초코 스프링클
+薰衣草|xūnyīcǎo|라벤더
+梅子粉|méizifěn|매실가루
+蘆薈|lúhuì|알로에
+[당도·얼음·크기]
+正常冰|zhèngcháng bīng|보통 얼음
+少冰|shǎo bīng|얼음 80
+微冰|wēi bīng|얼음 30
+去冰|qù bīng|얼음 0
+糖|táng|당
+甜|tián|달다
+正常糖|zhèngcháng táng|보통 당도
+少糖|shǎo táng|당도 80
+半糖|bàn táng|당도 50
+微糖|wēi táng|당도 30
+無糖|wú táng|당도 0
+小份|xiǎofèn|작은 사이즈
+大份|dàfèn|큰 사이즈
+[디저트·간식]
+豆花|dòuhuā|순두부 같은 디저트
+燒仙草|shāo xiāncǎo|따끈한 선초 젤리탕 느낌..?|원본 병음: shào
+刨冰|bàobīng|빙수
+剉冰|cuòbīng|빙수|병음은 새로 채움
+宇治金時|yǔzhì jīnshí|우지말차팥빙수 (일본말인거 같음)
+酥|sū|바삭한, 과자
+芋頭酥|yùtousū|타로 튀김
+鳳梨酥|fènglísū|펑리수
+[식사·분식]
+刈包|guàbāo|대만식 버거
+控肉飯|kòngròufàn|동파육 덮밥
+魯肉飯|lǔròufàn|루러우판
+排骨飯|páigǔfàn|갈비튀김 덮밥
+雞腿飯|jītuǐfàn|닭다리 덮밥
+雞肉飯|jīròufàn|닭고기 덮밥
+飯糰|fàntuán|주먹밥
+蛋餅|dànbǐng|딴삥
+蔥抓餅|cōngzhuābǐng|총좌빙
+春捲|chūnjuǎn|춘권
+燙青菜|tàng qīngcài|데친 야채
+小菜|xiǎocài|간단한 반찬
+炸薯條|zhá shǔtiáo|감자튀김
+薯泥|shǔní|매쉬드포테이토
+[옌수지 메뉴]
+鹽酥雞|yánsūjī|(옌수지) 튀김
+鹹酥雞|xiánsūjī|순살 치킨
+雞軟骨|jīruǎngǔ|닭 연골
+魷魚|yóuyú|오징어
+玉米|yùmǐ|옥수수
+玉米筍|yùmǐsǔn|베이비콘
+甜不辣|tiánbúlà|(덴뿌라) 어묵
+杏鮑菇|xìngbàogū|새송이버섯
+地瓜薯條|dìguā shǔtiáo|고구마튀김
+四季豆|sìjìdòu|껍질콩(그린빈)
+蛋豆腐|dàndòufǔ|달걀 두부
+米血糕|mǐxuègāo|대만식 순대
+糯米腸|nuòmǐcháng|찹쌀 소세지
+[루웨이]
+王子麵|wángzǐmiàn|왕자면(라면사리)
+冬粉|dōngfěn|당면
+豆干|dòugān|말린 두부
+豆皮|dòupí|두부피
+百頁豆腐|bǎiyè dòufu|쫄깃한 두부
+貢丸|gòngwán|돼지고기 완자
+高麗菜|gāolícài|양배추
+金針菇|jīnzhēngū|팽이버섯
+木耳|mù'ěr|목이버섯
+海帶|hǎidài|다시마
+[훠궈]
+鍋底|guōdǐ|육수
+鴛鴦鍋|yuānyāngguō|반반 냄비
+昆布鍋|kūnbùguō|다시마 육수
+五花肉|wǔhuāròu|삼겹살
+梅花豬|méihuāzhū|돼지 목살
+鴨血|yāxuè|오리 선지
+蛤蜊|gélì|조개
+蛋餃|dànjiǎo|계란만두
+沙茶醬|shāchájiàng|사차 소스
+吃到飽|chīdàobǎo|무한리필
+[고기·해산물·재료]
+豬|zhū|돼지고기
+牛肉|niúròu|소고기
+羊|yáng|양고기
+雞|jī|닭고기
+蝦|xiā|새우
+鮪魚|wěiyú|참치
+香腸|xiāngcháng|소세지
+培根|péigēn|베이컨
+肉鬆|ròusōng|고기솜(육송)
+滷蛋|lǔdàn|달걀장조림
+蛋黃|dànhuáng|계란 노른자
+蘑菇|mógu|버섯
+香菜|xiāngcài|고수
+[곡식·견과]
+綠豆|lǜdòu|녹두
+薏仁|yìrén|율무
+紅豆|hóngdòu|팥|원본 표기: 红豆 (간체)
+花生|huāshēng|땅콩
+芝麻|zhīma|참깨
+杏仁|xìngrén|아몬드
+芋(頭)|yù(tou)|타로
+雪耳|xuě'ěr|흰목이
+蓮子|liánzǐ|연밥(연꽃씨)
+地瓜|dìguā|고구마
+燕麥|yànmài|귀리|원본 표기: 燕麦 (간체)
+金瓜|jīnguā|호박
+馬鈴薯|mǎlíngshǔ|감자
+[소스·양념]
+麻辣|málà|마라
+咖哩|kālī|카레
+蒜味|suànwèi|마늘맛
+芥末|jièmo|겨자(와사비)
+胡椒粉|hújiāofěn|후추가루
+泰式醬|tàishìjiàng|태국식 소스
+番茄醬|fānqiéjiàng|케첩
+豆乳醬|dòurǔjiàng|두유소스
+[메뉴판 표현]
+冰|bīng|차가운 거
+熱|rè|뜨거운 거
+炸|zhà|튀김
+古早|gǔzǎo|옛날 방식의(전통식)
+綜合|zōnghé|종합
+招牌|zhāopai|시그니처
+經典|jīngdiǎn|클래식
+原味|yuánwèi|오리지널, 플레인
+配料|pèiliào|토핑
+只有|zhǐyǒu|오직
+港式|gǎngshì|홍콩식
+系列|xìliè|종류
+鮮榨|xiānzhà|갓 짜낸
+軟|ruǎn|부드러운
+口味|kǒuwèi|맛
+[주문·계산]
+菜單|càidān|메뉴판
+內用|nèiyòng|매장 식사
+外帶|wàidài|포장|원본 표기: 外带 (간체)
+不辣|búlà|안 맵게
+小辣|xiǎolà|약간 맵게
+不要香菜|búyào xiāngcài|고수 빼 주세요
+售完|shòuwán|품절
+低消|dīxiāo|최소 주문 금액
+服務費|fúwùfèi|봉사료
+結帳|jiézhàng|계산
+現金|xiànjīn|현금
+刷卡|shuākǎ|카드 결제
+發票|fāpiào|영수증
+袋子|dàizi|봉투
+(湯)匙|(tāng)chí|숟가락
+筷子|kuàizi|젓가락
+吸管|xīguǎn|빨대
+[안마]
+按摩|ànmó|안마
+足體|zútǐ|발+전신 마사지
+腳底|jiǎodǐ|발바닥
+全身|quánshēn|전신
+肩頸|jiānjǐng|어깨와 목
+背部|bèibù|등
+腰|yāo|허리
+小腿|xiǎotuǐ|종아리
+油壓|yóuyā|오일 마사지
+指壓|zhǐyā|지압
+大力一點|dàlì yìdiǎn|더 세게
+小力一點|xiǎolì yìdiǎn|더 약하게
+分鐘|fēnzhōng|분(시간)
+[거리·장소]
+推|tuī|미세요
+拉|lā|당기세요
+出口|chūkǒu|출구
+洗手間|xǐshǒujiān|화장실
+公休|gōngxiū|휴무
+捷運|jiéyùn|지하철(MRT)
+茶屋|cháwū|찻집
+</script>
+
+<script type="text/plain" id="hanja">
+# 한자 훈음 (참고용):  한자 훈 음   /  국내 한자가 아니면 "한자 - -"
+一 한 일
+丁 장정 정
+不 아닐 불
+丸 둥글 환
+乳 젖 유
+五 다섯 오
+仁 어질 인
+仙 신선 선
+份 나눌 분
+休 쉴 휴
+伯 맏 백
+低 낮을 저
+克 이길 극
+內 안 내
+全 온전할 전
+公 공평할 공
+典 법 전
+冬 겨울 동
+冰 얼음 빙
+冷 찰 랭
+凍 얼 동
+出 날 출
+分 나눌 분
+刈 벨 예
+列 벌일 렬
+刨 깎을 포
+到 이를 도
+刷 인쇄할 쇄
+剉 꺾을 좌
+力 힘 력
+務 힘쓸 무
+包 쌀 포
+匙 숟가락 시
+半 반 반
+卡 카드 카
+原 근원 원
+去 갈 거
+口 입 구
+古 예 고
+只 다만 지
+可 옳을 가
+司 맡을 사
+吃 말더듬을 흘
+合 합할 합
+吸 마실 흡
+味 맛 미
+咖 커피 가
+品 물건 품
+哩 마일 리
+售 팔 수
+啡 커피 비
+單 홑 단
+四 넉 사
+圓 둥글 원
+地 땅 지
+培 북돋울 배
+壓 누를 압
+士 선비 사
+外 바깥 외
+多 많을 다
+大 큰 대
+奶 젖 내
+子 아들 자
+季 계절 계
+宇 집 우
+完 완전할 완
+小 작을 소
+少 적을 소
+屋 집 옥
+巧 공교할 교
+布 베 포
+帳 휘장 장
+帶 띠 대
+常 항상 상
+干 방패 간
+底 밑 저
+式 법 식
+微 작을 미
+愛 사랑 애
+手 손 수
+抓 긁을 조
+抹 지울 말
+拉 끌 랍
+招 부를 초
+指 가리킬 지
+按 누를 안
+捲 말 권
+捷 이길 첩
+排 밀칠 배
+控 당길 공
+推 밀 추
+摩 문지를 마
+料 헤아릴 료
+早 이를 조
+昆 맏 곤
+春 봄 춘
+時 때 시
+有 있을 유
+服 옷 복
+木 나무 목
+末 끝 말
+杏 살구 행
+果 열매 과
+柚 유자 유
+柳 버들 류
+根 뿌리 근
+桔 도라지 길
+梅 매화 매
+條 가지 조
+梨 배 리
+椒 후추 초
+椰 야자나무 야
+榨 짤 착
+樂 즐길 락
+橙 등자나무 등
+檬 레몬 몽
+檸 레몬 녕
+正 바를 정
+汁 즙 즙
+沙 모래 사
+油 기름 유
+治 다스릴 치
+泡 거품 포
+波 물결 파
+泥 진흙 니
+泰 클 태
+洗 씻을 세
+洛 강 이름 락
+海 바다 해
+消 사라질 소
+涼 서늘할 량
+港 항구 항
+湯 끓일 탕
+滷 소금밭 로
+漿 미음 장
+火 불 화
+炸 터질 작
+烏 까마귀 오
+無 없을 무
+煉 불릴 련
+熱 더울 열
+燒 사를 소
+燕 제비 연
+燙 데울 탕
+爵 벼슬 작
+片 조각 편
+牌 패 패
+牛 소 우
+玉 구슬 옥
+王 임금 왕
+珍 보배 진
+珠 구슬 주
+現 나타날 현
+瓜 오이 과
+甘 달 감
+甜 달 첨
+生 날 생
+用 쓸 용
+番 차례 번
+發 필 발
+百 일백 백
+皮 가죽 피
+神 귀신 신
+票 표 표
+窩 움집 와
+筍 죽순 순
+筷 젓가락 쾌
+管 대롱 관
+米 쌀 미
+粉 가루 분
+粿 알곡식 과
+糕 떡 고
+糖 엿 당
+糯 찰벼 나
+糰 경단 단
+系 이을 계
+紅 붉을 홍
+結 맺을 결
+經 지날 경
+綜 모을 종
+綠 푸를 록
+羊 양 양
+耳 귀 이
+肉 고기 육
+肩 어깨 견
+背 등 배
+胡 오랑캐 호
+腐 썩을 부
+腰 허리 요
+腳 다리 각
+腸 창자 장
+腿 넓적다리 퇴
+芋 토란 우
+芒 까끄라기 망
+芝 지초 지
+芥 겨자 개
+芭 파초 파
+花 꽃 화
+茄 가지 가
+茶 차 차
+草 풀 초
+荷 연꽃 하
+莓 딸기 매
+菇 버섯 고
+菜 나물 채
+萄 포도 도
+葡 포도 포
+蒜 마늘 산
+蓮 연꽃 련
+蔗 사탕수수 자
+蔥 파 총
+薄 얇을 박
+薈 풀 우거질 회
+薏 율무 의
+薑 생강 강
+薯 마 서
+薰 향풀 훈
+蘆 갈대 로
+蘑 버섯 마
+蛋 새알 단
+蛤 조개 합
+蜂 벌 봉
+蜊 참조개 리
+蜜 꿀 밀
+蝦 새우 하
+血 피 혈
+衣 옷 의
+袋 자루 대
+要 요긴할 요
+豆 콩 두
+豬 돼지 저
+貢 바칠 공
+費 쓸 비
+起 일어날 기
+足 발 족
+身 몸 신
+軟 연할 연
+辣 매울 랄
+運 옮길 운
+部 떼 부
+配 나눌 배
+酥 연유 소
+酪 타락 락
+醬 젓갈 장
+里 마을 리
+金 쇠 금
+針 바늘 침
+鈴 방울 령
+鍋 노구솥 과
+鐘 쇠북 종
+間 사이 간
+雞 닭 계
+雪 눈 설
+霸 으뜸 패
+青 푸를 청
+頁 머리 혈
+頭 머리 두
+頸 목 경
+飯 밥 반
+飲 마실 음
+飽 배부를 포
+餃 경단 교
+餅 떡 병
+養 기를 양
+香 향기 향
+馬 말 마
+骨 뼈 골
+體 몸 체
+高 높을 고
+鬆 더부룩할 송
+魚 물고기 어
+魯 노나라 로
+魷 오징어 우
+鮑 절인 어물 포
+鮪 다랑어 유
+鮮 고울 선
+鳳 봉새 봉
+鴛 원앙 원
+鴦 원앙 앙
+鴨 오리 압
+鹹 짤 함
+鹽 소금 염
+麗 고울 려
+麥 보리 맥
+麵 밀가루 면
+麻 삼 마
+黃 누를 황
+黑 검을 흑
+點 점 점
+龍 용 룡
+</script>
+
+<script>
+const WORDS=[],CATS=[];
+let cat='';
+for(const raw of document.getElementById('data').textContent.split('\n')){
+  const l=raw.trim();
+  if(!l||l[0]==='#')continue;
+  if(l[0]==='['){cat=l.slice(1,-1);CATS.push(cat);continue}
+  const [zh,py,ko,note]=l.split('|');
+  WORDS.push({zh,py,ko,note,cat});
+}
+
+// 글자별 한국 한자 훈음 → 단어장 탭에 "檸 레몬 녕 · 檬 레몬 몽" 형태로 보여 준다
+const HANJA={};
+for(const raw of document.getElementById('hanja').textContent.split('\n')){
+  const p=raw.trim().split(/\s+/);
+  if(p.length<3||raw.trim()[0]==='#')continue;
+  HANJA[p[0]]={hun:p.slice(1,-1).join(' '),um:p[p.length-1]};
+}
+function hanjaLine(zh){
+  const seen=new Set(),out=[];
+  for(const c of zh){
+    if(c<'㐀'||seen.has(c))continue;
+    seen.add(c);
+    const h=HANJA[c],ch=`<span class="zh" lang="zh-TW">${esc(c)}</span>`;
+    out.push(!h?`${ch} (정보 없음)`:h.um==='-'?`${ch} (국내 한자 아님)`:`${ch} ${esc(h.hun)} ${esc(h.um)}`);
+  }
+  return out.join(' · ');
+}
+
+const KEY='tw-words-v1';
+let store={known:{},weak:{},cats:[]};
+try{Object.assign(store,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+store.cats=store.cats.filter(c=>CATS.includes(c));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}pushRemote()};
+
+// 학습 기록은 이 기기(localStorage)와, 가능하면 내 계정(db)에 함께 저장한다.
+// 아이폰 사파리는 페이지 안에서 localStorage를 지워 버리는 일이 있어서 계정 저장을 기본으로 쓴다.
+let remote=null,remoteTimer=0,remoteBusy=false,remoteDirty=false,touched=false,syncState='loading';
+function setSync(s){
+  syncState=s;
+  const el=document.getElementById('sync');if(!el)return;
+  el.textContent={loading:'학습 기록을 불러오는 중…',ok:'☁ 학습 기록이 내 계정에 저장돼요.',local:'학습 기록이 이 기기의 브라우저에만 저장돼요. 브라우저 정리 시 사라질 수 있어요.',err:'계정에 저장하지 못했어요. 잠시 뒤 다시 시도해요.'}[s];
+}
+function pushRemote(){
+  if(!remote)return;
+  remoteDirty=true;clearTimeout(remoteTimer);remoteTimer=setTimeout(flushRemote,1000);
+}
+async function flushRemote(){
+  if(remoteBusy){remoteTimer=setTimeout(flushRemote,500);return}
+  remoteBusy=true;remoteDirty=false;
+  try{
+    await remote.set({v:1,known:store.known,weak:store.weak,cats:store.cats,voice:store.voice||'',rate:store.rate||0,hideKnown:store.hideKnown!==false});
+    setSync('ok');
+  }catch(e){setSync('err');remoteDirty=true;remoteTimer=setTimeout(flushRemote,15000)}
+  remoteBusy=false;
+}
+async function initRemote(){
+  try{
+    const claudeApi=window.claude;
+    if(!claudeApi||!claudeApi.use){setSync('local');return}
+    const [db,user]=await Promise.all([claudeApi.use('db'),claudeApi.use('user')]);
+    const id=user&&await user.id();
+    if(!db||!id){setSync('local');return}
+    const ref=db.doc('data/users/'+id+'/progress');
+    const snap=await Promise.race([ref.get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);
+    if(snap.exists){
+      const d=snap.data()||{},rk={...(d.known||{})},rw={...(d.weak||{})};
+      // 이 기기에만 있던 기록은 계정 기록에 합친다
+      for(const z in store.known)if(!rk[z]&&!rw[z])rk[z]=1;
+      for(const z in store.weak)if(!rk[z]&&!rw[z])rw[z]=1;
+      store.known=rk;store.weak=rw;
+      if(Array.isArray(d.cats))store.cats=d.cats.filter(c=>CATS.includes(c));
+      if(d.voice)store.voice=d.voice;
+      if(d.rate)store.rate=d.rate;
+      if(typeof d.hideKnown==='boolean')store.hideKnown=d.hideKnown;
+    }
+    remote=ref;
+    try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+    pushRemote();
+    setSync('ok');
+    if(!touched)reset();
+    fillVoices();
+  }catch(e){setSync(remote?'err':'local')}
+}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const find=zh=>WORDS.find(w=>w.zh===zh);
+
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,4000);
+}
+
+function speak(text){
+  if(!('speechSynthesis' in window)){toast('이 브라우저는 발음 듣기를 지원하지 않아요.');return}
+  const u=new SpeechSynthesisUtterance(text.replace(/[()]/g,'').replace('起司/士','起司'));
+  const list=zhVoices(),v=list.find(v=>v.voiceURI===store.voice)||list[0];
+  u.lang='zh-TW';u.rate=store.rate||.9;
+  if(v){u.voice=v;u.lang=v.lang.replace('_','-')}
+  u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')toast('발음을 재생하지 못했어요. 기기에 중국어(대만) 음성이 있는지 확인해 주세요.')};
+  // 재생 중이 아닐 때 cancel()을 부르면 일부 휴대폰에서 첫소리가 잘린다
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+// 중국어(광둥어 제외) 음성을 자연스러울 가능성이 높은 순서로 정렬
+function voiceScore(v){
+  const id=v.name+' '+v.voiceURI;
+  let s=/zh[-_](Hant[-_])?TW/i.test(v.lang)?100:0;
+  if(/eloquence|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i.test(id))s-=120; // 아이폰의 기계음 계열
+  if(/premium|enhanced|natural|neural|siri|고품질|향상/i.test(id))s+=30;
+  if(/mei-?jia|美佳|google|hsiao|yating|hanhan/i.test(id))s+=20;
+  if(/compact/i.test(id))s-=5;
+  return s;
+}
+function zhVoices(){
+  if(!('speechSynthesis' in window))return [];
+  return speechSynthesis.getVoices()
+    .filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|MO|yue/i.test(v.lang))
+    .sort((a,b)=>voiceScore(b)-voiceScore(a));
+}
+function fillVoices(){
+  const list=zhVoices(),sel=document.getElementById('voice');
+  sel.innerHTML=list.length
+    ?list.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')
+    :'<option value="">기본 음성 (중국어 음성 목록 없음)</option>';
+  if(list.some(v=>v.voiceURI===store.voice))sel.value=store.voice;
+  document.getElementById('rate').value=String(store.rate||.9);
+}
+
+let tab='card',onlyWeak=false,quizType='ko',deck=[],pos=0,open=false,score=[0,0],quiz=null,menu=null,query='',hideKo=false,hidePy=false;
+const TABS={card:'암기 카드',quiz:'퀴즈',menu:'메뉴 읽기',list:'단어장'};
+
+const inCats=()=>WORDS.filter(w=>!store.cats.length||store.cats.includes(w.cat));
+const pool=()=>inCats().filter(w=>!onlyWeak||store.weak[w.zh]);
+const studyPool=()=>pool().filter(w=>onlyWeak||store.hideKnown===false||!store.known[w.zh]);
+const mark=(w,ok)=>{touched=true;if(ok){store.known[w.zh]=1;delete store.weak[w.zh]}else{store.weak[w.zh]=1;delete store.known[w.zh]}save()};
+
+function reset(){deck=shuffle(studyPool());pos=0;open=false;score=[0,0];quiz=null;render()}
+
+function render(){
+  $('#tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${v}</button>`).join('');
+  $('#chips').style.display=tab==='menu'?'none':'';
+  $('#chips').innerHTML=`<button class="chip ${store.cats.length?'':'on'}" data-cat="">전체</button>`+
+    CATS.map(c=>`<button class="chip ${store.cats.includes(c)?'on':''}" data-cat="${c}">${c}</button>`).join('');
+  ({card:renderCard,quiz:renderQuiz,menu:renderMenu,list:renderList})[tab]();
+}
+
+function status(){
+  const all=inCats(),k=all.filter(w=>store.known[w.zh]).length,n=all.filter(w=>store.weak[w.zh]).length;
+  return `<div class="bar"><span>외움 ${k} / ${all.length} · 헷갈림 ${n}</span><span class="opts"><label><input type="checkbox" id="hideknown" ${store.hideKnown!==false?'checked':''}> 외운 단어 빼기</label><label><input type="checkbox" id="weak" ${onlyWeak?'checked':''}> 헷갈리는 것만</label></span></div>`;
+}
+
+function finished(msg){
+  return `${status()}<div class="card"><div class="ko">${msg}</div></div><button class="wide" data-act="reset">다시 시작</button>`;
+}
+
+function renderCard(){
+  if(!deck.length){
+    const allKnown=!onlyWeak&&store.hideKnown!==false&&inCats().length&&inCats().every(w=>store.known[w.zh]);
+    $('#view').innerHTML=finished(allKnown?'이 분류는 모두 외웠어요 🎉<div class="hint">다시 보려면 "외운 단어 빼기"를 꺼 주세요</div>':'해당하는 단어가 없어요');return}
+  if(pos>=deck.length){$('#view').innerHTML=finished('한 바퀴 끝! 🎉');return}
+  const w=deck[pos];
+  $('#view').innerHTML=`${status()}
+  <div class="card tap" data-act="flip">
+    <div class="big zh" lang="zh-TW">${esc(w.zh)}</div>
+    ${open?`<div class="py">${esc(w.py)}</div><div class="ko">${esc(w.ko)}</div>${w.note?`<div class="hint">${esc(w.note)}</div>`:''}`
+          :'<div class="hint">소리 내어 읽어 본 뒤, 눌러서 확인</div>'}
+  </div>
+  <div class="bar"><span>${pos+1} / ${deck.length} · ${esc(w.cat)}</span><button data-say="${esc(w.zh)}">🔊 발음</button></div>
+  <div class="row"><button class="no" data-act="no">헷갈려요</button><button class="yes" data-act="yes">알아요</button></div>`;
+}
+
+function answer(ok){
+  const w=deck[pos];if(!w)return;
+  mark(w,ok);
+  if(!ok){const gap=10+(Math.random()*6|0);deck.splice(Math.min(deck.length,pos+1+gap),0,w)} // 10~15장 뒤에 다시 나옴
+  pos++;open=false;render();
+}
+
+function makeQuiz(w){
+  const f=quizType==='ko'?'ko':quizType==='py'?'py':'zh';
+  const seen=new Set([w[f]]),wrong=[];
+  // 같은 분류에서 먼저 보기를 뽑는다
+  for(const o of [...shuffle(WORDS.filter(o=>o.cat===w.cat)),...shuffle(WORDS)]){
+    if(wrong.length===3)break;
+    if(seen.has(o[f])||o.ko===w.ko||o.py===w.py)continue;
+    seen.add(o[f]);wrong.push(o);
+  }
+  return {w,f,opts:shuffle([w,...wrong]),chosen:null};
+}
+
+function renderQuiz(){
+  const types={ko:'한자 → 뜻',py:'한자 → 병음',zh:'뜻 → 한자'};
+  const head=status()+`<div class="chips">${Object.entries(types).map(([k,v])=>`<button class="chip ${quizType===k?'on':''}" data-type="${k}">${v}</button>`).join('')}</div>`;
+  if(!deck.length||pos>=deck.length){
+    $('#view').innerHTML=head+`<div class="card"><div class="ko">${deck.length?`결과: ${score[0]} / ${score[1]}`:'해당하는 단어가 없어요'}</div></div><button class="wide" data-act="reset">다시 시작</button>`;return}
+  if(!quiz)quiz=makeQuiz(deck[pos]);
+  const {w,f,opts,chosen}=quiz,done=chosen!==null,zq=f!=='zh';
+  $('#view').innerHTML=head+`
+  <div class="card" style="min-height:190px">
+    <div class="${zq?'big zh':'ko'}" ${zq?'lang="zh-TW"':''}>${esc(zq?w.zh:w.ko)}</div>
+    ${done?`<div class="py">${esc(w.zh)} · ${esc(w.py)}</div><div class="ko">${esc(w.ko)}</div>`:''}
+  </div>
+  <div class="bar"><span>${pos+1} / ${deck.length} · 정답 ${score[0]}</span>${done?`<button data-say="${esc(w.zh)}">🔊 발음</button>`:''}</div>
+  <div class="choices">${opts.map((o,i)=>`<button data-opt="${i}" class="${f==='zh'?'zh':''} ${done&&o===w?'right':done&&i===chosen?'wrong':''}">${esc(o[f])}</button>`).join('')}</div>
+  ${done?'<button class="wide" data-act="next">다음 →</button>':''}`;
+}
+
+// 실제 대만 가게에서 볼 법한 조합을 만들어 읽기 연습
+function makeMenu(){
+  const sugar=['正常糖','少糖','半糖','微糖','無糖'],ice=['正常冰','少冰','微冰','去冰'];
+  const r=Math.random();
+  if(r<.4)return {parts:[pick(['珍珠','波霸','布丁','仙草','椰果','蘆薈','芋圓','粉條']),pick(['奶茶','紅茶','綠茶','烏龍茶','抹茶'])],opt:[pick(sugar),pick(ice)]};
+  if(r<.65)return {parts:[pick(['檸檬','百香果','葡萄柚','梅子','蜂蜜','芒果']),pick(['綠茶','紅茶','烏龍茶'])],opt:[pick(sugar),pick(ice)]};
+  const dishes=[['招牌','魯肉飯'],['招牌','雞腿飯'],['古早','紅茶'],['原味','蛋餅'],['培根','蛋餅'],['鮪魚','蛋餅'],['香腸','蛋餅'],['鮮榨','柳橙','汁'],['芒果','刨冰'],['草莓','刨冰'],['紅豆','(牛)奶','冰'],['綜合','豆花'],['花生','豆花'],['港式','奶茶'],['炸','雞軟骨'],['炸','魷魚']];
+  return {parts:pick(dishes),opt:[]};
+}
+const plain=s=>s.replace('(牛)奶','牛奶');
+
+function renderMenu(){
+  if(!menu)menu=makeMenu();
+  const all=[...menu.parts,...menu.opt];
+  const name=menu.parts.map(plain).join('');
+  $('#view').innerHTML=`<div class="bar"><span>단어를 조합한 연습용 메뉴예요. 통째로 읽어 보세요.</span></div>
+  <div class="card tap" data-act="flip">
+    <div class="big zh" lang="zh-TW">${esc(name)}</div>
+    ${menu.opt.length?`<div class="py zh" lang="zh-TW">${menu.opt.join(' · ')}</div>`:''}
+    ${open?`<div class="parts">${all.map(z=>{const w=find(z);return `<div><b class="zh" lang="zh-TW">${esc(plain(z))}</b><span>${esc(z==='(牛)奶'?'niúnǎi':w.py)}</span><strong>${esc(w.ko)}</strong></div>`}).join('')}</div>`
+          :'<div class="hint">눌러서 병음과 뜻 확인</div>'}
+  </div>
+  <div class="bar"><span></span><button data-say="${esc(name+'，'+menu.opt.join('，'))}">🔊 발음</button></div>
+  <button class="wide" data-act="newmenu">다음 메뉴 →</button>`;
+}
+
+function listBody(){
+  const q=query.trim().toLowerCase();
+  const strip=s=>s.normalize('NFD').replace(/[̀-ͯ\s()]/g,'').toLowerCase();
+  const ws=pool().filter(w=>!q||w.zh.includes(q)||w.ko.includes(q)||(strip(q)&&strip(w.py).includes(strip(q))));
+  return CATS.map(c=>{
+    const g=ws.filter(w=>w.cat===c);
+    return g.length?`<h2>${c} (${g.length})</h2>`+g.map(w=>`<div class="item">
+      <div><span class="w zh" lang="zh-TW">${esc(w.zh)}</span><small data-reveal>${esc(w.py)}</small></div>
+      <div class="m" data-reveal>${esc(w.ko)}${w.note?`<em class="note">${esc(w.note)}</em>`:''}</div>
+      <button data-say="${esc(w.zh)}" aria-label="발음 듣기">🔊</button>
+      <button data-star="${esc(w.zh)}" aria-label="헷갈림 표시">${store.weak[w.zh]?'★':'☆'}</button>
+      ${store.showHanja!==false?`<div class="hj">${hanjaLine(w.zh)}</div>`:''}</div>`).join(''):'';
+  }).join('')||'<p>해당하는 단어가 없어요.</p>';
+}
+
+function renderList(){
+  $('#view').innerHTML=`${status()}<input type="search" id="q" placeholder="한자, 병음, 뜻 검색" value="${esc(query)}">
+  <div class="bar"><label><input type="checkbox" id="hk" ${hideKo?'checked':''}> 뜻 가리기</label><label><input type="checkbox" id="hp" ${hidePy?'checked':''}> 병음 가리기</label><label><input type="checkbox" id="hj" ${store.showHanja!==false?'checked':''}> 한자 훈음 보기</label></div>
+  <div id="list" class="${hideKo?'hide-ko':''} ${hidePy?'hide-py':''}">${listBody()}</div>`;
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-tab],[data-cat],[data-type],[data-act],[data-opt],[data-say],[data-star],[data-reveal]');
+  if(!el)return;
+  const d=el.dataset;
+  if(d.tab){tab=d.tab;reset()}
+  else if('cat' in d){
+    if(!d.cat)store.cats=[];
+    else store.cats=store.cats.includes(d.cat)?store.cats.filter(c=>c!==d.cat):[...store.cats,d.cat];
+    save();reset();
+  }
+  else if(d.type){quizType=d.type;reset()}
+  else if(d.say)speak(d.say);
+  else if(d.star){
+    if(store.weak[d.star])delete store.weak[d.star];else{store.weak[d.star]=1;delete store.known[d.star]}
+    save();const y=scrollY;render();scrollTo(0,y);
+  }
+  else if('reveal' in d)el.classList.toggle('show');
+  else if(d.opt){
+    if(quiz.chosen!==null)return;
+    quiz.chosen=+d.opt;const ok=quiz.opts[quiz.chosen]===quiz.w;
+    score[1]++;if(ok)score[0]++;mark(quiz.w,ok);render();
+  }
+  else if(d.act==='flip'){open=!open;render();if(open&&tab==='card'&&deck[pos])speak(deck[pos].zh)}
+  else if(d.act==='wipe'){
+    if(!el.dataset.sure){el.dataset.sure='1';el.textContent='정말 지울까요? 한 번 더 누르면 초기화돼요';setTimeout(()=>{el.dataset.sure='';el.textContent='학습 기록 초기화'},4000)}
+    else{store.known={};store.weak={};save();reset()}
+  }
+  else if(d.act==='yes')answer(true);
+  else if(d.act==='no')answer(false);
+  else if(d.act==='next'){pos++;quiz=null;render()}
+  else if(d.act==='reset')reset();
+  else if(d.act==='newmenu'){menu=makeMenu();open=false;render()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){query=e.target.value;$('#list').innerHTML=listBody()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='voice'){store.voice=t.value;save()}
+  else if(t.id==='rate'){store.rate=+t.value;save()}
+  else if(t.id==='hideknown'){store.hideKnown=t.checked;save();reset()}
+  else if(t.id==='weak'){onlyWeak=t.checked;reset()}
+  else if(t.id==='hk'){hideKo=t.checked;render()}
+  else if(t.id==='hp'){hidePy=t.checked;render()}
+  else if(t.id==='hj'){store.showHanja=t.checked;save();render()}
+});
+document.addEventListener('keydown',e=>{
+  if(tab!=='card'||e.target.matches('input,button'))return;
+  if(e.key===' '){e.preventDefault();open=!open;render();if(open&&deck[pos])speak(deck[pos].zh)}
+  else if(e.key==='ArrowRight')answer(true);
+  else if(e.key==='ArrowLeft')answer(false);
+});
+reset();
+fillVoices();
+setSync(syncState);
+initRemote();
+if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',fillVoices);
+</script>
+</body>
+</html>
